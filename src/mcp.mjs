@@ -45,7 +45,7 @@ export function createMcpServer(config, {resolveConfig, automatic = false} = {})
     description:'Find code implementing a task or behavior in a repository. Returns source evidence under a token budget. '
       + workspaceInstructions
       + 'Uses saved working-tree content, including uncommitted changes; rejects stale results when synchronization fails.',
-    inputSchema:{directory_path:directoryPath,query:z.string().trim().min(1).max(8192),budget:z.number().int().min(256).max(8000).default(8000),
+    inputSchema:{directory_path:directoryPath,query:z.string().trim().min(1).max(8192),budget:z.number().int().min(256).max(8000).describe('Output token budget between 256 and 8000; defaults to 8000. Pass a smaller value for a more compact response.').default(8000),
       freshnessWaitMs:z.number().int().min(0).max(120000).default(30000)
         .describe('Initial synchronization wait. Pending updates are retried once for up to 10 additional seconds; 0 disables waiting and retry.')},
     annotations,
